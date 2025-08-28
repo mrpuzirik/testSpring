@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Додати деталі до ремонту</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <script>
+    let detailIndex = 1;
+
+    // Додаємо обробник події для кнопки додавання деталі
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("add-detail-btn").addEventListener("click", function () {
+        const container = document.getElementById("details-container");
+        const rows = container.getElementsByClassName("detail-row");
+        const lastRow = rows[rows.length - 1];
+        const newRow = lastRow.cloneNode(true); // Копіюємо останній рядок
+
+        // Оновлюємо індекси для нового рядка
+        newRow.querySelectorAll("select, input").forEach(el => {
+          if (el.name.includes("detail.id")) {
+            el.name = `usedDetails[${detailIndex}].detail.id`; // Оновлюємо індекс для select
+          } else if (el.name.includes("quantity")) {
+            el.name = `usedDetails[${detailIndex}].quantity`; // Оновлюємо індекс для input
+            el.value = ""; // Очистити кількість
+          }
+        });
+
+        container.appendChild(newRow); // Додаємо новий рядок до контейнера
+        detailIndex++; // Збільшуємо індекс
+      });
+
+      // Делегований обробник подій для кнопок "видалити"
+      document.getElementById("details-container").addEventListener("click", function (e) {
+        if (e.target && e.target.classList.contains("remove-detail")) {
+          const rows = document.querySelectorAll(".detail-row");
+          if (rows.length > 1) {
+            e.target.closest(".detail-row").remove(); // Видаляємо обраний рядок
+          }
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+<div class="container mt-4">
+  <h2>Додати деталі до ремонту</h2>
+  <form action="/used-details/add" method="post">
+    <input type="hidden" name="repairId" th:value="${repair.id}">
+
+    <div id="details-container">
+      <div class="detail-row d-flex gap-2 mb-2">
+        <!-- Select input for detail -->
+        <select name="detailIds" class="form-select" required>
+          <option th:each="detail : ${details}" th:value="${detail.id}" th:text="${detail.name}"></option>
+        </select>
+
+        <!-- Input for quantity -->
+        <input type="number" name="quantities" class="form-control" min="1" placeholder="Кількість" required />
+
+        <button type="button" class="btn btn-danger remove-detail">Видалити</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-success mt-3" id="add-detail-btn">Додати деталь</button>
+    <button type="submit" class="btn btn-primary mt-3">Зберегти</button>
+  </form>
+
+  <a href="/repairs" class="btn btn-secondary mt-3">Назад до списку ремонтів</a>
+</div>
+</body>
+</html>

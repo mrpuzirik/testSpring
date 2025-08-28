@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Форма автомобіля</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+  <h2 th:text="${car.id == null} ? 'Додати автомобіль' : 'Редагувати автомобіль'"></h2>
+
+  <form th:action="@{/cars}" th:object="${car}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <div class="mb-3">
+      <label for="brand" class="form-label">Марка</label>
+      <input type="text" id="brand" th:field="*{brand}" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="model" class="form-label">Модель</label>
+      <input type="text" id="model" th:field="*{model}" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="year" class="form-label">Рік</label>
+      <input type="number" id="year" th:field="*{year}" class="form-control" min="1900" max="2100" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="licensePlate" class="form-label">Номерний знак</label>
+      <input type="text" id="licensePlate" th:field="*{licensePlate}" class="form-control"
+             pattern="[A-ZА-ЯІЇЄ]{2}\d{4}[A-ZА-ЯІЇЄ]{2}"
+             title="Формат: 2 літери, 4 цифри, 2 літери (наприклад: АА1234ВС)"
+             required />
+    </div>
+
+    <div class="mb-3">
+      <label for="engine" class="form-label">Двигун</label>
+      <input type="text" id="engine" th:field="*{engine}" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="driveType" class="form-label">Тип приводу</label>
+      <input type="text" id="driveType" th:field="*{driveType}" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="customer" class="form-label">Клієнт</label>
+      <div class="d-flex gap-2 align-items-start">
+        <select id="customer" th:field="*{customer}" class="form-select" required>
+          <option value="" disabled selected>Виберіть клієнта</option>
+          <option th:each="cust : ${customers}" th:value="${cust.id}"
+                  th:text="${cust.firstName + ' ' + cust.lastName}"></option>
+        </select>
+        <a href="/customers/new" class="btn btn-outline-primary">Новий клієнт</a>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+  </form>
+
+  <a href="/cars" class="btn btn-secondary mt-3">Назад до списку авто</a>
+</div>
+</body>
+</html>

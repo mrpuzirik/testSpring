@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Ordered Detail Form</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+  <h2 th:text="${orderedDetail.id == null ? 'Створити нове замовлення' : 'Редагувати замовлення'}"></h2>
+  <form th:action="@{/ordered-details}" th:object="${orderedDetail}" method="post">
+    <div class="mb-3">
+    <label for="detail" class="form-label">Деталь:</label>
+        <div class="d-flex gap-2 align-items-start">
+      <select id="detail" th:field="*{detail.id}" class="form-control" required>
+        <option th:each="detail : ${details}" th:value="${detail.id}" th:text="${detail.name}"></option>
+      </select>
+        <a href="/details/new" class="btn btn-outline-primary">Нова деталь</a>
+      </div>
+    </div>
+    <div class="mb-3">
+    <label for="quantity" class="form-label">Кількість:</label>
+    <input type="number" id="quantity" th:field="*{quantity}" required  class="form-control"/>
+    </div>
+    <div class="mb-3">
+    <label for="orderDate" class="form-label">Дата Замовлення:</label>
+    <input type="date" id="orderDate" th:field="*{orderDate}" required class="form-control"/>
+    </div>
+    <div class="mb-3">
+    <label for="status" class="form-label">Статус:</label>
+    <input type="text" id="status" th:field="*{status}" required class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+  </form>
+
+  <a href="/ordered-details" class="btn btn-secondary mt-3">Назад до списку замовлень</a>
+</div>
+</body>
+</html>

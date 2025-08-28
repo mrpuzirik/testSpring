@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Ordered Details</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">АвтоСервіс</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/customers">Клієнти</a></li>
+        <li class="nav-item"><a class="nav-link" href="/cars">Автомобілі</a></li>
+        <li class="nav-item"><a class="nav-link" href="/repairs">Ремонти</a></li>
+        <li class="nav-item"><a class="nav-link" href="/details">Деталі</a></li>
+        <li class="nav-item"><a class="nav-link" href="/ordered-details">Замовленні деталі</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2>Усі замовлення</h2>
+  <a href="/ordered-details/new" class="btn btn-success mb-3">Замовити нову деталь</a>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>Деталь</th>
+      <th>Кількість</th>
+      <th>Дата замовлення</th>
+      <th>Статус</th>
+      <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="orderedDetail : ${orderedDetails}">
+      <td th:text="${orderedDetail.detail.name}"></td>
+      <td th:text="${orderedDetail.quantity}"></td>
+      <td th:text="${orderedDetail.orderDate}"></td>
+      <td th:text="${orderedDetail.status}"></td>
+      <td>
+        <a th:href="@{/ordered-details/edit/{id}(id=${orderedDetail.id})}" class="btn btn-warning btn-sm">Редагувати</a> |
+        <a th:href="@{/ordered-details/delete/{id}(id=${orderedDetail.id})}"class="btn btn-danger btn-sm" onclick="return confirm('Ви впевнені, що хочете видалити це замовленян?');">Видалити</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Список автомобілів</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">АвтоСервіс</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/customers">Клієнти</a></li>
+        <li class="nav-item"><a class="nav-link" href="/cars">Автомобілі</a></li>
+        <li class="nav-item"><a class="nav-link" href="/repairs">Ремонти</a></li>
+        <li class="nav-item"><a class="nav-link" href="/details">Деталі</a></li>
+        <li class="nav-item"><a class="nav-link" href="/ordered-details">Замовленні деталі</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2>Список автомобілів</h2>
+  <a href="/cars/new" class="btn btn-success mb-3">Додати новий автомобіль</a>
+
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>Марка</th>
+      <th>Модель</th>
+      <th>Рік</th>
+      <th>Номерний знак</th>
+      <th>Двигун</th>
+      <th>Привід</th>
+      <th>Клієнт</th>
+      <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+      <td th:text="${car.brand}">Марка</td>
+      <td th:text="${car.model}">Модель</td>
+      <td th:text="${car.year}">Рік</td>
+      <td th:text="${car.licensePlate}">Номер</td>
+      <td th:text="${car.engine}">Двигун</td>
+      <td th:text="${car.driveType}">Привід</td>
+      <td th:text="${car.customer != null ? car.customer.firstName + ' ' + car.customer.lastName : '—'}">Клієнт</td>
+      <td>
+        <a th:href="@{/cars/edit/{id}(id=${car.id})}" class="btn btn-warning btn-sm">Редагувати</a>
+        <a th:href="@{/cars/delete/{id}(id=${car.id})}" class="btn btn-danger btn-sm"
+           onclick="return confirm('Ви впевнені, що хочете видалити цей автомобіль?')">Видалити</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
